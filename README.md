@@ -1,50 +1,39 @@
-# pi-subagents
+<p align="center">
+  <h1 align="center">pi-subagents</h1>
+</p>
 
-Background subagents for [Pi](https://pi.dev).
+![pi-subagents](preview.png)
 
-The agent hands a task to a subagent, keeps working, and gets the result when it is done. It can send the subagent more instructions while it runs, or continue it afterwards.
+<p align="center">
+  A small <a href="https://pi.dev">pi</a> extension for running subagents in the background.
+</p>
+
+## Features
+
+- Run one or more subagents at the same time
+- Send a subagent more instructions, or continue with it later
+- Same model and tools as your agent, or pick another model
+- List, read and stop subagents with `/subagents`
 
 ## Install
+
+Requires pi 1.10+, Node 22.19+ and a [Nerd Font](https://www.nerdfonts.com) on Linux or macOS.
 
 ```sh
 pi install git:github.com/ingur/pi-subagents
 ```
 
-Linux and macOS. Needs Pi 1.5 and Node 22.19 or newer.
-
-## Use
-
-Just ask: "review this in a subagent while we continue".
-
-| Command | |
-| --- | --- |
-| `/subagents` | status |
-| `/subagents result ID` | read a result |
-| `/subagents stop ID` | cancel |
-| `/subagents forget ID` | drop a finished or stuck one and free its slot |
-
-Tools: `subagent_start`, `subagent_send`, `subagent_list`, `subagent_result`, `subagent_stop`.
+For example, ask pi to "review this in a subagent".
 
 ## Good to know
 
-- A subagent starts fresh. It does not see your conversation, so the task must say everything.
-- Subagents use your Pi login, context files and skills. They load no extensions.
-- Up to four run at once. More wait in a queue.
-- They share your files. No worktrees.
-- Quitting, `/reload`, `/new`, `/resume`, `/fork` and `/clone` stop running subagents.
-- Each parent session keeps its subagents' transcripts, output and logs in `~/.local/state/pi-subagents` until `/subagents forget ID`. Removing the package leaves that folder behind.
+- A subagent doesn't see your conversation, only the task it gets.
+- It works on the same files as your agent, unless it gets another folder.
+- Subagents stop when you quit pi or use `/reload`, `/new`, `/resume` or `/fork`. Your agent can continue them when you come back.
 
-## Update, remove
+## Development
 
 ```sh
-pi update --extensions
-pi remove git:github.com/ingur/pi-subagents
-```
-
-## Develop
-
-```sh
-dev/try-pi
-dev/smoke    # after a Pi update: runs one real subagent (one small model turn)
-node --test tests/*.test.mjs
+dev/try-pi  # pi with this checkout, separate from your own setup
+npm test
 ```
