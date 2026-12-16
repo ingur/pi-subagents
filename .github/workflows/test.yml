@@ -11,4 +11,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --test tests/*.test.mjs
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
